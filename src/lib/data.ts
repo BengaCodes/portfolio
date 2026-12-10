@@ -7,7 +7,7 @@ import {
   MessageSquare
 } from 'lucide-react'
 
-import { Mail, Phone } from 'lucide-react'
+import { Mail } from 'lucide-react'
 
 import { FaLinkedin, FaGithub } from 'react-icons/fa'
 
@@ -109,11 +109,10 @@ export const projects = [
 
 export const links = [
   { icon: Mail, label: 'Email', href: 'mailto:benga.olasebikan@gmail.com' },
-  { icon: Phone, label: 'Telephone', href: 'tel:+447539529701' },
   {
     icon: FaLinkedin,
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/benga-olasebikan'
+    href: 'https://www.linkedin.com/in/gbenga-olasebikan'
   },
   { icon: FaGithub, label: 'GitHub', href: 'https://github.com/BengaCodes' }
 ]
