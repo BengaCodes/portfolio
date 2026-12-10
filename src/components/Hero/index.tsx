@@ -9,9 +9,9 @@ const HeroSection = () => {
 
       <div className='max-w-4xl mx-auto text-center relative z-10'>
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.4 }}
         >
           <span className='inline-block px-4 py-1.5 rounded-full border border-border text-sm font-body text-muted-foreground mb-8 tracking-wide'>
             Product & Technology
@@ -20,9 +20,9 @@ const HeroSection = () => {
 
         <motion.h1
           className='text-5xl sm:text-7xl lg:text-8xl font-display font-bold tracking-tight leading-[0.95] mb-6'
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.15 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.4 }}
         >
           Building products
           <br />
@@ -31,9 +31,9 @@ const HeroSection = () => {
 
         <motion.p
           className='text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto mb-12 font-body leading-relaxed'
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.3 }}
+          initial={{ y: 12 }}
+          animate={{ y: 0 }}
+          transition={{ duration: 0.4 }}
         >
           <span className='mb-2.5 block'>
             I’m a people‑first engineer transitioning into product management —
@@ -49,9 +49,6 @@ const HeroSection = () => {
         <motion.a
           href='#about'
           className='inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent/80 transition-colors'
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.8, delay: 0.5 }}
         >
           Scroll to explore
           <motion.span
