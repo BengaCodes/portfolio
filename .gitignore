@@ -22,3 +22,8 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw, unprocessed photos (originals carry EXIF/GPS). Never commit or deploy these.
+# The empty album folders are kept via .gitkeep so the drop locations exist after cloning.
+photos-raw/*/*
+!photos-raw/*/.gitkeep

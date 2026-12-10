@@ -136,3 +136,18 @@ export const originLabels: Record<string, string> = {
   pm: 'Product',
   both: 'Hybrid'
 }
+
+// Gallery ("Beyond the screen"). Edit the text here; no component changes needed.
+// An album only appears on the site once it has photos (see `npm run photos`).
+export const gallerySection = {
+  eyebrow: 'OFF THE CLOCK',
+  heading: 'Beyond the screen',
+  intro: 'A few frames from the places that keep me curious.'
+}
+
+export const galleryAlbums = [
+  { id: 'nairobi', label: 'Nairobi', country: 'Kenya', tagline: '' },
+  { id: 'etosha', label: 'Etosha', country: 'Namibia', tagline: '' },
+  // Placeholder label: to be confirmed.
+  { id: 'sun-city', label: 'Sun City', country: 'South Africa', tagline: '' }
+]

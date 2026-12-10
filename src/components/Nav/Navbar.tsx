@@ -2,11 +2,15 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
 import profileImage from '@/assets/bcodes.jpeg'
+import { gallerySection } from '@/lib/data'
+import { hasGalleryPhotos } from '@/lib/gallery'
 
 const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
   { label: 'Projects', href: '#projects' },
+  // Only linked once the gallery has photos (otherwise the section isn't rendered).
+  ...(hasGalleryPhotos ? [{ label: gallerySection.heading, href: '#beyond-the-screen' }] : []),
   { label: 'Contact', href: '#contact' }
 ]
 

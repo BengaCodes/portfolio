@@ -1,6 +1,7 @@
 import AboutSection from '@/components/About'
 import ContactSection from '@/components/Contact'
 import Footer from '@/components/Footer'
+import GallerySection from '@/components/Gallery'
 import HeroSection from '@/components/Hero'
 import Navbar from '@/components/Nav/Navbar'
 import ProjectsSection from '@/components/Projects'
@@ -16,6 +17,7 @@ const Home = () => {
         <SkillsSection />
       </div>
       <ProjectsSection />
+      <GallerySection />
       <ContactSection />
       <Footer />
     </div>
