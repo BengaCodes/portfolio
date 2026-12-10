@@ -24,7 +24,15 @@ const SkillsSection = () => {
           {skills.map((skill, i) => (
             <motion.div
               key={skill.title}
-              className='group p-6 rounded-2xl bg-background border border-border hover:border-accent/30 transition-colors duration-300'
+              className={`group p-6 rounded-2xl bg-background border border-border hover:border-accent/30 transition-colors duration-300 ${
+                i === skills.length - 1 && skills.length % 2 === 1
+                  ? 'sm:col-span-2'
+                  : ''
+              } ${
+                i === skills.length - 1 && skills.length % 3 === 1
+                  ? 'lg:col-span-3'
+                  : ''
+              }`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
