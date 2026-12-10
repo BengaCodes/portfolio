@@ -12,7 +12,7 @@
 import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
-import { fileURLToPath } from 'node:url'
+import { fileURLToPath, pathToFileURL } from 'node:url'
 import sharp from 'sharp'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -72,8 +72,32 @@ async function verifyStripped(buffer) {
   return found.length ? `metadata still present: ${found.join(', ')}` : null
 }
 
-async function encode(input, edge, quality) {
-  const base = sharp(input).rotate() // auto-orient from EXIF BEFORE anything is stripped
+/** Validates an optional crop: fractions (0-1) removed from each edge of the upright image. */
+function normaliseCrop(crop, label) {
+  if (!crop) return null
+  const c = { left: 0, top: 0, right: 0, bottom: 0, ...crop }
+  for (const [k, v] of Object.entries(c))
+    if (!(typeof v === 'number' && v >= 0 && v < 1)) throw new Error(`${label}: crop.${k} must be a fraction from 0 to under 1`)
+  if (c.left + c.right >= 1 || c.top + c.bottom >= 1) throw new Error(`${label}: crop leaves no image`)
+  return c
+}
+
+async function encode(input, edge, quality, crop) {
+  let base = sharp(input).rotate() // auto-orient from EXIF BEFORE anything is stripped
+  if (crop) {
+    const meta = await sharp(input).metadata()
+    const sideways = (meta.orientation ?? 1) >= 5
+    const W = sideways ? meta.height : meta.width
+    const H = sideways ? meta.width : meta.height
+    const left = Math.round(W * crop.left)
+    const top = Math.round(H * crop.top)
+    base = base.extract({
+      left,
+      top,
+      width: W - left - Math.round(W * crop.right),
+      height: H - top - Math.round(H * crop.bottom)
+    }) // applied to the upright image, before resizing
+  }
   const full = await base
     .clone()
     .resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true })
@@ -107,7 +131,7 @@ const albumProfile = (entries) =>
   entries.reduce((n, e) => (e.version === PROFILE_VERSION ? Math.max(n, e.profile ?? 0) : n), 0)
 
 /** Process one album. Returns its entries. Steps quality/size down while over budget. */
-async function processAlbum(album, manifest, sources, minProfile = 0) {
+async function processAlbum(album, manifest, sources, galleryText, minProfile = 0) {
   const dir = path.join(OUT, album)
   await fs.mkdir(dir, { recursive: true })
   const bySource = new Map((manifest.albums[album] ?? []).map((e) => [e.source, e]))
@@ -120,8 +144,16 @@ async function processAlbum(album, manifest, sources, minProfile = 0) {
     names.set(source, base)
   }
   const hashes = new Map()
-  for (const source of sources)
-    hashes.set(source, createHash('sha1').update(await fs.readFile(path.join(RAW, album, source))).digest('hex'))
+  const crops = new Map()
+  for (const source of sources) {
+    const crop = normaliseCrop(galleryText[`${names.get(source)}.webp`]?.crop, `${album}/${source}`)
+    crops.set(source, crop)
+    // The crop is part of the hash, so changing it re-processes the photo.
+    hashes.set(
+      source,
+      createHash('sha1').update(await fs.readFile(path.join(RAW, album, source))).update(JSON.stringify(crop)).digest('hex')
+    )
+  }
 
   let profile = Math.max(minProfile, albumProfile([...bySource.values()]))
   for (;;) {
@@ -146,7 +178,7 @@ async function processAlbum(album, manifest, sources, minProfile = 0) {
       try {
         const input = await fs.readFile(path.join(RAW, album, source))
         const srcMeta = await sharp(input).metadata()
-        const { full, thumb, blur, color } = await encode(input, edge, quality)
+        const { full, thumb, blur, color } = await encode(input, edge, quality, crops.get(source))
         const problem = (await verifyStripped(full.data)) || (await verifyStripped(thumb.data))
         if (problem) {
           fail(`${album}/${source}: ${problem}`)
@@ -172,7 +204,7 @@ async function processAlbum(album, manifest, sources, minProfile = 0) {
         })
         console.log(
           `  PASS  ${album}/${source} -> ${file} ${full.info.width}x${full.info.height} ${kb(full.data.length)} ` +
-            `(no EXIF/XMP/ICC${srcMeta.exif ? '; original had EXIF, stripped' : ''})`
+            `(no EXIF/XMP/ICC${srcMeta.exif ? '; original had EXIF, stripped' : ''}${crops.get(source) ? '; cropped' : ''})`
         )
       } catch (err) {
         const hint = /heif|heic|unsupported|unable/i.test(String(err.message))
@@ -198,6 +230,14 @@ async function main() {
   await fs.mkdir(OUT, { recursive: true })
   for (const a of ALBUMS) await fs.mkdir(path.join(RAW, a), { recursive: true })
 
+  // Crops live in gallery-text.ts. Fail loudly rather than silently skip a privacy crop.
+  let galleryText
+  try {
+    ;({ galleryText } = await import(pathToFileURL(TEXT_FILE).href))
+  } catch (err) {
+    console.error(`Could not read src/lib/gallery-text.ts (needs Node 22.6+): ${err.message}`)
+    process.exit(1)
+  }
   const manifest = await loadManifest()
   manifest.albums ??= {}
   const rawDirs = (await fs.readdir(RAW, { withFileTypes: true })).filter((d) => d.isDirectory()).map((d) => d.name)
@@ -210,7 +250,7 @@ async function main() {
     if (!files.length) continue
     console.log(`\n${album} (${files.length} photo${files.length === 1 ? '' : 's'})`)
     if (files.length > 6) console.warn(`  WARN  only the first 6 photos (by filename) are shown on the site`)
-    const processed = await processAlbum(album, manifest, files)
+    const processed = await processAlbum(album, manifest, files, galleryText)
     // Keep entries whose originals aren't in photos-raw on this machine (the manifest doubles as the cache).
     const kept = (manifest.albums[album] ?? []).filter((e) => !files.includes(e.source))
     manifest.albums[album] = [...processed, ...kept].sort((a, b) => natural(a.file, b.file))
@@ -237,7 +277,7 @@ async function main() {
     if (!heaviest) break
     const [album, entries] = heaviest
     console.warn(`\n  WARN  total ${mb(total())} is over the ${mb(TOTAL_BUDGET)} budget; lowering ${album}`)
-    manifest.albums[album] = await processAlbum(album, manifest, sourcesByAlbum[album], albumProfile(entries) + 1)
+    manifest.albums[album] = await processAlbum(album, manifest, sourcesByAlbum[album], galleryText, albumProfile(entries) + 1)
   }
 
   for (const album of Object.keys(manifest.albums)) if (!manifest.albums[album].length) delete manifest.albums[album]

@@ -2,10 +2,20 @@
 // `npm run photos` appends an empty stub for every new photo: fill them in.
 // Missing alt falls back to "Photo from <album label>"; missing caption shows nothing.
 // objectPosition (optional) controls the crop, e.g. 'center top' to keep heads in frame.
+// crop (optional) removes a fraction (0 to 1) from each edge of the upright photo, e.g. { right: 0.14 }
+// removes the right 14%. It is applied by `npm run photos`, so re-run it after changing a crop.
+export interface PhotoCrop {
+  left?: number
+  top?: number
+  right?: number
+  bottom?: number
+}
+
 export interface PhotoText {
   alt?: string
   caption?: string
   objectPosition?: string
+  crop?: PhotoCrop
 }
 
 export const galleryText: Record<string, PhotoText> = {
@@ -16,12 +26,12 @@ export const galleryText: Record<string, PhotoText> = {
   'etosha-04.webp': { alt: 'A group of zebras standing on a pale gravel road lined with green trees', caption: '' },
   'etosha-05.webp': { alt: 'A safari lodge cabin numbered 2 with a dark roof, and a white car parked on grey gravel at dusk', caption: '' },
   'etosha-06.webp': { alt: 'A person in a red helmet sitting on a red quad bike among sand dunes, with other quad bikes beside them', caption: '' },
-  'nairobi-01.webp': { alt: 'The head and long neck of a giraffe rising above green bushes under a hazy white sky', caption: '' },
-  'nairobi-02.webp': { alt: 'Zebras grazing in dry grassland under a cloudy sky', caption: '' },
-  'nairobi-03.webp': { alt: 'Four ostriches grazing among grass and yellow-flowered bushes under a grey sky', caption: '' },
-  'nairobi-04.webp': { alt: 'A male ostrich with a pink neck standing behind a green bush, with another ostrich in the background', caption: '', objectPosition: 'center 28%' },
-  'nairobi-05.webp': { alt: 'A young elephant on red earth, with people in green coats carrying milk bottles behind it', caption: '' },
-  'nairobi-06.webp': { alt: 'A person in a pale bucket hat feeding a giraffe from a raised platform among tall trees', caption: '' },
+  'nairobi-01.webp': { alt: 'A person in a pale bucket hat feeding a giraffe from a raised platform among tall trees', caption: 'Feeding a giraffe in Nairobi', crop: { right: 0.14 } },
+  'nairobi-02.webp': { alt: 'A young elephant on red earth, with people in green coats carrying milk bottles behind it', caption: 'A young elephant in Nairobi' },
+  'nairobi-03.webp': { alt: 'Zebras grazing in dry grassland under a cloudy sky', caption: 'Zebras in Nairobi National Park' },
+  'nairobi-04.webp': { alt: 'Four ostriches grazing among grass and yellow-flowered bushes under a grey sky', caption: 'Ostriches in Nairobi National Park' },
+  'nairobi-05.webp': { alt: 'A male ostrich with a pink neck standing behind a green bush, with another ostrich in the background', caption: 'A male ostrich in Nairobi National Park', objectPosition: 'center 28%' },
+  'nairobi-06.webp': { alt: 'The head and long neck of a giraffe rising above green bushes under a hazy white sky', caption: 'A giraffe above the bushes, Nairobi National Park' },
   'sun-city-01.webp': { alt: 'An elephant walking through dry grass and bushes with hills behind', caption: '' },
   'sun-city-02.webp': { alt: 'An elephant drinking from a small pool among rocks', caption: '', objectPosition: 'center 22%' },
   'sun-city-03.webp': { alt: 'A zebra and antelope grazing on a grassy slope', caption: '', objectPosition: 'center 35%' },

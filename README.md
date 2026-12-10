@@ -86,6 +86,7 @@ The gallery section is built from three albums (`nairobi`, `etosha`, `sun-city`)
    ```
 
 3. Open `src/lib/gallery-text.ts`, which now has an empty stub per new photo, and fill in `alt` (describe the photo) and `caption`. Optionally set `objectPosition` (e.g. `'center top'`) so the crop keeps animal or subject heads in frame.
+   To permanently remove part of a photo (for example other people at the edge), set `crop` with fractions to trim, e.g. `crop: { right: 0.14 }` (keys: `left`, `top`, `right`, `bottom`). It is applied by `npm run photos` before resizing, so the cropped-away pixels never reach the published file. Re-run `npm run photos` after changing it.
 4. Commit `src/assets/gallery/` and `src/lib/gallery-text.ts`, then push.
 
 **What `npm run photos` does**

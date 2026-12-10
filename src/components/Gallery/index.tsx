@@ -39,7 +39,7 @@ const AlbumGrid = ({ album, onOpen, registerTile }: AlbumGridProps) => {
     '--ar': `${layout.cols * 4} / ${layout.rows * 3}`
   } as CSSProperties
   const spanFirst = photos.length % 2 === 1
-  // When any photo has a caption, every cell reserves the same caption zone on desktop so image edges stay aligned.
+  // When any photo has a caption, every cell reserves the same two-line caption zone at every breakpoint so image edges stay aligned.
   const hasCaptions = photos.some((p) => p.caption)
 
   return (
@@ -98,9 +98,7 @@ const AlbumGrid = ({ album, onOpen, registerTile }: AlbumGridProps) => {
                 {(photo.caption || hasCaptions) && (
                   <figcaption
                     aria-hidden={photo.caption ? undefined : true}
-                    className={`mt-2 text-xs font-body leading-snug text-muted-foreground lg:line-clamp-2 lg:h-[2.6rem] ${
-                      photo.caption ? '' : 'max-lg:hidden'
-                    }`}
+                    className='mt-2 min-h-[2.6rem] text-xs font-body leading-snug text-muted-foreground line-clamp-2 lg:h-[2.6rem]'
                   >
                     {photo.caption}
                   </figcaption>
@@ -128,6 +126,8 @@ const GalleryContent = () => {
   const tileRefs = useRef<(HTMLButtonElement | null)[]>([])
   const baseId = useId()
 
+  // With a single populated album there is nothing to switch between, so no tab bar is shown.
+  const multiple = albums.length > 1
   const album = albums.find((a) => a.id === activeId) ?? albums[0]
   const tabId = (id: string) => `${baseId}-tab-${id}`
   const panelId = (id: string) => `${baseId}-panel-${id}`
@@ -183,6 +183,7 @@ const GalleryContent = () => {
           </p>
         </motion.div>
 
+        {multiple && (
         <div
           role='tablist'
           aria-label='Photo albums'
@@ -215,19 +216,21 @@ const GalleryContent = () => {
             )
           })}
         </div>
+        )}
 
         {albums.map((a) => (
           <div
             key={a.id}
-            role='tabpanel'
-            id={panelId(a.id)}
-            aria-labelledby={tabId(a.id)}
+            {...(multiple
+              ? { role: 'tabpanel', id: panelId(a.id), 'aria-labelledby': tabId(a.id) }
+              : {})}
             hidden={a.id !== album.id}
           >
             {/* Only the active album is rendered, so inactive albums never fetch their images. */}
             {a.id === album.id && (
               <>
                 <p className='mb-6 text-sm font-body text-muted-foreground'>
+                  {!multiple && <span>{a.label} · </span>}
                   {a.country}
                   {a.tagline && <span> · {a.tagline}</span>}
                 </p>
