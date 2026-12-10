@@ -18,15 +18,15 @@ const Navbar = () => {
       <div className='max-w-5xl mx-auto flex items-center justify-between h-16 px-4 sm:px-6 gap-3'>
         <a
           href='#'
-          className='min-w-0 inline-flex items-center gap-2 sm:gap-3 font-display font-bold tracking-tight text-base sm:text-lg'
+          className='min-w-0 inline-flex items-center gap-2 sm:gap-3 font-display font-bold tracking-tight text-sm sm:text-lg'
         >
           <img
             src={profileImage}
-            alt='Ben Lash portrait'
+            alt='Gbenga Olasebikan portrait'
             className='w-10 h-10 sm:w-12 sm:h-12 rounded-full object-cover border border-border shrink-0'
           />
-          <span className='truncate'>
-            Ben <span className='text-accent sm:inline'>Lash</span>
+          <span className='whitespace-nowrap'>
+            Gbenga <span className='text-accent sm:inline'>Olasebikan</span>
           </span>
         </a>
 
