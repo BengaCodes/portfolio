@@ -25,16 +25,18 @@ const TEXT_END = '// photos:end'
 const ALBUMS = ['nairobi', 'etosha', 'sun-city']
 const IMAGE_EXT = /\.(jpe?g|png|webp|tiff?|avif|heic|heif)$/i
 const THUMB_EDGE = 480
-const ALBUM_BUDGET = 1.2 * 1024 * 1024
-const TOTAL_BUDGET = 3.5 * 1024 * 1024
+const ALBUM_BUDGET = 0.7 * 1024 * 1024
+const TOTAL_BUDGET = 2.1 * 1024 * 1024
+// Bump when PROFILES change: older outputs are then re-encoded on the next run.
+const PROFILE_VERSION = 2
 // Starting point first; the script steps down this list only when over budget.
 const PROFILES = [
-  { edge: 1600, quality: 80 },
-  { edge: 1600, quality: 72 },
-  { edge: 1600, quality: 65 },
+  { edge: 1400, quality: 72 },
   { edge: 1400, quality: 65 },
   { edge: 1280, quality: 60 },
-  { edge: 1200, quality: 55 }
+  { edge: 1200, quality: 55 },
+  { edge: 1100, quality: 50 },
+  { edge: 1000, quality: 45 }
 ]
 const FORBIDDEN_CHUNKS = ['EXIF', 'XMP ', 'ICCP']
 
@@ -75,12 +77,12 @@ async function encode(input, edge, quality) {
   const full = await base
     .clone()
     .resize({ width: edge, height: edge, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality })
+    .webp({ quality, effort: 6 })
     .toBuffer({ resolveWithObject: true })
   const thumb = await base
     .clone()
     .resize({ width: THUMB_EDGE, height: THUMB_EDGE, fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: Math.min(quality, 75) })
+    .webp({ quality: Math.min(quality, 70), effort: 6 })
     .toBuffer({ resolveWithObject: true })
   const tiny = await base
     .clone()
@@ -101,7 +103,8 @@ async function loadManifest() {
 }
 
 const albumBytes = (entries) => entries.reduce((n, e) => n + e.bytes + e.thumbBytes, 0)
-const albumProfile = (entries) => entries.reduce((n, e) => Math.max(n, e.profile ?? 0), 0)
+const albumProfile = (entries) =>
+  entries.reduce((n, e) => (e.version === PROFILE_VERSION ? Math.max(n, e.profile ?? 0) : n), 0)
 
 /** Process one album. Returns its entries. Steps quality/size down while over budget. */
 async function processAlbum(album, manifest, sources, minProfile = 0) {
@@ -131,6 +134,7 @@ async function processAlbum(album, manifest, sources, minProfile = 0) {
       const fresh =
         old &&
         old.hash === hashes.get(source) &&
+        old.version === PROFILE_VERSION &&
         old.profile === profile &&
         old.file === file &&
         (await exists(path.join(dir, file))) &&
@@ -163,7 +167,8 @@ async function processAlbum(album, manifest, sources, minProfile = 0) {
           bytes: full.data.length,
           thumbBytes: thumb.data.length,
           hash: hashes.get(source),
-          profile
+          profile,
+          version: PROFILE_VERSION
         })
         console.log(
           `  PASS  ${album}/${source} -> ${file} ${full.info.width}x${full.info.height} ${kb(full.data.length)} ` +

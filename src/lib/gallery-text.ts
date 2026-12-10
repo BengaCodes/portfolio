@@ -23,7 +23,7 @@ export const galleryText: Record<string, PhotoText> = {
   'nairobi-05.webp': { alt: 'A young elephant on red earth, with people in green coats carrying milk bottles behind it', caption: '' },
   'nairobi-06.webp': { alt: 'A person in a pale bucket hat feeding a giraffe from a raised platform among tall trees', caption: '' },
   'sun-city-01.webp': { alt: 'An elephant walking through dry grass and bushes with hills behind', caption: '' },
-  'sun-city-02.webp': { alt: 'An elephant drinking from a small pool among rocks', caption: '', objectPosition: 'center 55%' },
+  'sun-city-02.webp': { alt: 'An elephant drinking from a small pool among rocks', caption: '', objectPosition: 'center 22%' },
   'sun-city-03.webp': { alt: 'A zebra and antelope grazing on a grassy slope', caption: '', objectPosition: 'center 35%' },
   'sun-city-04.webp': { alt: 'A giraffe feeding from a thorn tree in open bushveld with hills behind', caption: '' },
   'sun-city-05.webp': { alt: 'Hippos with only their heads and backs showing above brown water', caption: '', objectPosition: 'center 22%' },

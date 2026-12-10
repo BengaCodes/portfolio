@@ -91,9 +91,9 @@ The gallery section is built from three albums (`nairobi`, `etosha`, `sun-city`)
 **What `npm run photos` does**
 
 - Auto-rotates each photo from its EXIF orientation, then **strips all EXIF/GPS/camera/owner metadata**. It re-reads every output and prints `PASS` or `FAIL` per file, and exits non-zero if any file still carries metadata.
-- Writes WebP files (max 1600px long edge, quality ~80) plus a 480px thumbnail to `src/assets/gallery/<album>/`, with lowercase names such as `etosha-01.webp`.
+- Writes WebP files (max 1400px long edge, quality ~72) plus a 480px thumbnail to `src/assets/gallery/<album>/`, with lowercase names such as `etosha-01.webp`.
 - Writes `src/assets/gallery/manifest.json` (width, height, a tiny blur placeholder and a dominant colour per image) so the page reserves space and doesn't shift.
 - Is idempotent: re-running only processes new or changed files.
-- Prints the weight per album. Budget is about 1.2 MB per album and 3.5 MB in total; if over, it lowers quality and then size automatically and warns.
+- Prints the weight per album. Budget is about 0.7 MB per album and 2.1 MB in total; if over, it lowers quality and then size automatically and warns.
 
 `photos-raw/` is git-ignored (only its empty `.gitkeep` files are tracked), so unprocessed originals are never committed or deployed. To remove a photo from the site, delete it from `photos-raw/` and run `npm run photos -- --prune`, which deletes the matching processed files and manifest entries. Album labels, countries and taglines live in `galleryAlbums` in `src/lib/data.ts`.
