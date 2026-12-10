@@ -1,3 +1,96 @@
 {
-  "albums": {}
+  "albums": {
+    "etosha": [
+      {
+        "source": "01.jpg",
+        "file": "etosha-01.webp",
+        "thumb": "etosha-01-thumb.webp",
+        "width": 1050,
+        "height": 1400,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACwAwCdASoPABQAPu1iqU2ppaOiMAgBMB2JYgCdABZOmztuBo2gQAD5sYxNNEx2Zlk8HLk3EOzhHze3UWX/kc3iPuEYOwSwM4INZqMXUgA=",
+        "color": "#5878a8",
+        "bytes": 173828,
+        "thumbBytes": 17098,
+        "hash": "80308e3cc8891a21d7a78783df226cff5ac22a65",
+        "profile": 3
+      },
+      {
+        "source": "02.jpg",
+        "file": "etosha-02.webp",
+        "thumb": "etosha-02-thumb.webp",
+        "width": 1050,
+        "height": 1400,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoPABQAPu1iqU2ppaQiMAgBMB2JYgCw7CHWBh+F0Tf8aAD+2j2avw8I6723gMgoPxRyIBc0TJNDGB8Xdf7fDu15Z74I8l3NmgX1N9qcAhuqvs3kRzIK8tIv1Ip8rcAA",
+        "color": "#083888",
+        "bytes": 267216,
+        "thumbBytes": 28090,
+        "hash": "7309d1aa82e50faf3303d5c67e8c837707495619",
+        "profile": 3
+      },
+      {
+        "source": "03.jpg",
+        "file": "etosha-03.webp",
+        "thumb": "etosha-03-thumb.webp",
+        "width": 1050,
+        "height": 1400,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAQBACdASoPABQAPu1krU6ppaSiMAgBMB2JZQCsACHf0BtWpZznW6ZvAAD+wtvFBt3noNY4qazHDbAAV2N700qbD/5sFxgSyjPnt/gA",
+        "color": "#b8c8d8",
+        "bytes": 69944,
+        "thumbBytes": 11784,
+        "hash": "4b6fa607cbd45d98d50292e33e57f9d211db570e",
+        "profile": 3
+      },
+      {
+        "source": "04.jpg",
+        "file": "etosha-04.webp",
+        "thumb": "etosha-04-thumb.webp",
+        "width": 1050,
+        "height": 1400,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRloAAABXRUJQVlA4IE4AAACQAwCdASoPABQAPu1iqU2ppaOiMAgBMB2JQBOgBDrb+ZDU7f7AAP52Q36PnTU+UcNtV4jeZIc9tw/hGtQb6w1QYj1WRGpB1KoGuv3LXAA=",
+        "color": "#c8b8a8",
+        "bytes": 251414,
+        "thumbBytes": 23486,
+        "hash": "9ef76809085f70792b8edbdb36b3864fe142d21e",
+        "profile": 3
+      },
+      {
+        "source": "05.jpg",
+        "file": "etosha-05.webp",
+        "thumb": "etosha-05-thumb.webp",
+        "width": 1050,
+        "height": 1400,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAAAwAwCdASoPABQAPu1iqU2ppaOiMAgBMB2JQBdgBDrp9tUAAP5ZiaU0bMX17OwjOWYDNtR3Fb578Pvhzm3VfvHGrarD1EoSDUKAAA==",
+        "color": "#a8b8d8",
+        "bytes": 242742,
+        "thumbBytes": 30680,
+        "hash": "03c7c4f26db48bbed94aaedbdd4d0d362c87f1e6",
+        "profile": 3
+      },
+      {
+        "source": "06.jpg",
+        "file": "etosha-06.webp",
+        "thumb": "etosha-06-thumb.webp",
+        "width": 1400,
+        "height": 1050,
+        "thumbWidth": 480,
+        "thumbHeight": 360,
+        "blur": "data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYgCdMoADYHYICIhbnb73dAD+xC5PnAsGROnP10raEYXas1fMJX6UV5vYAa2XTU8SfBDpZkxMqCrtL/e5OKcpmTaBoverJAi0nHkN5AA=",
+        "color": "#a88868",
+        "bytes": 92208,
+        "thumbBytes": 13354,
+        "hash": "d374d9b76e13762767b99309c246256086ad0d6a",
+        "profile": 3
+      }
+    ]
+  }
 }
