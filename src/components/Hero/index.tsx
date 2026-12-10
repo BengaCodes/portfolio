@@ -14,7 +14,7 @@ const HeroSection = () => {
           transition={{ duration: 0.8 }}
         >
           <span className='inline-block px-4 py-1.5 rounded-full border border-border text-sm font-body text-muted-foreground mb-8 tracking-wide'>
-            Developer → Product Manager
+            Product & Technology
           </span>
         </motion.div>
 
