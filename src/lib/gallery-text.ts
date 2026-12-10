@@ -16,5 +16,11 @@ export const galleryText: Record<string, PhotoText> = {
   'etosha-04.webp': { alt: 'A group of zebras standing on a pale gravel road lined with green trees', caption: '' },
   'etosha-05.webp': { alt: 'A safari lodge cabin numbered 2 with a dark roof, and a white car parked on grey gravel at dusk', caption: '' },
   'etosha-06.webp': { alt: 'A person in a red helmet sitting on a red quad bike among sand dunes, with other quad bikes beside them', caption: '' },
+  'nairobi-01.webp': { alt: 'The head and long neck of a giraffe rising above green bushes under a hazy white sky', caption: '' },
+  'nairobi-02.webp': { alt: 'Zebras grazing in dry grassland under a cloudy sky', caption: '' },
+  'nairobi-03.webp': { alt: 'Four ostriches grazing among grass and yellow-flowered bushes under a grey sky', caption: '' },
+  'nairobi-04.webp': { alt: 'A male ostrich with a pink neck standing behind a green bush, with another ostrich in the background', caption: '', objectPosition: 'center 28%' },
+  'nairobi-05.webp': { alt: 'A young elephant on red earth, with people in green coats carrying milk bottles behind it', caption: '' },
+  'nairobi-06.webp': { alt: 'A person in a pale bucket hat feeding a giraffe from a raised platform among tall trees', caption: '' },
   // photos:end
 }

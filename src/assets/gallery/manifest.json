@@ -1,5 +1,97 @@
 {
   "albums": {
+    "nairobi": [
+      {
+        "source": "01.jpg",
+        "file": "nairobi-01.webp",
+        "thumb": "nairobi-01-thumb.webp",
+        "width": 900,
+        "height": 1200,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAACwAwCdASoPABQAPu1kqk4ppaQiMAgBMB2JYwDG9CHfq3DMdDc6AAD+82mTZuvbs4Kkp21MIqTS7ZBStw0DHuqopOPGAAAA",
+        "color": "#f8f8f8",
+        "bytes": 85694,
+        "thumbBytes": 11144,
+        "hash": "95b62f3202c746616849ed84eb2b92d65087abd4",
+        "profile": 5
+      },
+      {
+        "source": "02.jpg",
+        "file": "nairobi-02.webp",
+        "thumb": "nairobi-02-thumb.webp",
+        "width": 1200,
+        "height": 900,
+        "thumbWidth": 480,
+        "thumbHeight": 360,
+        "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAAAQBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYwCdAB6uLsPm0cEoaSYyAAD8j5g0DjIPDt1bTDFT423DCK0PmZQ0mmL3ZmQ6CNIrQOfDrBFCVrJDB+Uegob4AFTD3dq7hhZlAAAA",
+        "color": "#a8c8e8",
+        "bytes": 233310,
+        "thumbBytes": 32964,
+        "hash": "a56ce0308e04ca6137e0900791b2dc4b12748344",
+        "profile": 5
+      },
+      {
+        "source": "03.jpg",
+        "file": "nairobi-03.webp",
+        "thumb": "nairobi-03-thumb.webp",
+        "width": 1200,
+        "height": 900,
+        "thumbWidth": 480,
+        "thumbHeight": 360,
+        "blur": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACwAwCdASoUAA8APu1iqU2ppaOiMAgBMB2JYgC06CHiC87Qaq5EgAD+02jlekP8PaywaYEj5GZa7WmJIanFEvdXlc5Z4bZvTRME0TYQEWlUN10fbqXfcZFUYsh1pwjldcI5bsNOFkAAAA==",
+        "color": "#b8c8d8",
+        "bytes": 202748,
+        "thumbBytes": 30796,
+        "hash": "501a0506e848befc0ec85d305b5e9904c073c072",
+        "profile": 5
+      },
+      {
+        "source": "04.jpg",
+        "file": "nairobi-04.webp",
+        "thumb": "nairobi-04-thumb.webp",
+        "width": 900,
+        "height": 1200,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoPABQAPu1iqU2ppaOiMAgBMB2JYwAAW1+mB7CLJ9gnGgAA/uq97kfE1zQuX116UAGCoCmmYpfnaTF7Y55glFxGz9lAKf3/fnsDPbr0jI+pPAttPhaoAAAA",
+        "color": "#d8e8f8",
+        "bytes": 263732,
+        "thumbBytes": 37170,
+        "hash": "df707e656471ac83ca0357a22097f73bb0f33eb8",
+        "profile": 5
+      },
+      {
+        "source": "05.jpg",
+        "file": "nairobi-05.webp",
+        "thumb": "nairobi-05-thumb.webp",
+        "width": 1200,
+        "height": 900,
+        "thumbWidth": 480,
+        "thumbHeight": 360,
+        "blur": "data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUAA8APu1iqU2ppaOiMAgBMB2JYgCdMoACLmtKNIMfYIO0nQAA/ZhkrZgViFKN2e3zQjXtjo5IS0bfQ93HwpGmGE4mDgP4M66V+uRgm8FYRK2npCq3BfJbV8Z4thduu1qMqus/cdv2VF3AEI36QjagkOAlwFX3MIt6mNCGgAA=",
+        "color": "#c88878",
+        "bytes": 227446,
+        "thumbBytes": 36468,
+        "hash": "a46212873a6aedcced332aa7cc5aa12382f88c5b",
+        "profile": 5
+      },
+      {
+        "source": "06.jpg",
+        "file": "nairobi-06.webp",
+        "thumb": "nairobi-06-thumb.webp",
+        "width": 900,
+        "height": 1200,
+        "thumbWidth": 360,
+        "thumbHeight": 480,
+        "blur": "data:image/webp;base64,UklGRpIAAABXRUJQVlA4IIYAAAAQBACdASoPABQAPu1iqU2ppaOiMAgBMB2JZAC7LwAB76JGnlyFcAJqwAD98HlFCMomjgPmHgKzzMOuPSjqUU5jMIxM19RCuMgz/5KTGiPad4Gu6U+dCGOnOhgHMubYmp4gWpy2KsnIL6T2PAB038b0sMC+JsD6ppYikQ4xGmY49C6WVAAAAA==",
+        "color": "#f8f8f8",
+        "bytes": 178386,
+        "thumbBytes": 30600,
+        "hash": "57a5971e3c63aabc88ddc6e7d4952dc17725e5d5",
+        "profile": 5
+      }
+    ],
     "etosha": [
       {
         "source": "01.jpg",
