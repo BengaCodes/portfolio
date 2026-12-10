@@ -36,13 +36,15 @@ const HeroSection = () => {
           transition={{ duration: 0.4 }}
         >
           <span className='mb-2.5 block'>
-            I’m a people‑first engineer transitioning into product management —
-            blending modern frontend expertise with user empathy, clear
-            communication, and a drive to build products that genuinely matter.
+            I'm a people-first engineer who works across product and
+            technology, blending modern frontend expertise with user empathy,
+            clear communication and a drive to build things that genuinely
+            matter.
           </span>
           <span>
-            I've spent years building the things PMs spec. Now I want to be in
-            the room deciding what gets built and why.
+            I like working where the build meets the why: understanding the
+            problem first, then shaping and shipping something people actually
+            use.
           </span>
         </motion.p>
 
