@@ -12,15 +12,15 @@ const ContactSection = () => {
   const [message, setMessage] = useState('')
 
   return (
-    <section id='contact' className='py-24 px-6 bg-card/50'>
+    <section id='contact' className='py-12 lg:py-16 px-6 bg-card/50'>
       <div className='max-w-3xl mx-auto text-center'>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '0px 0px 15% 0px' }}
           transition={{ duration: 0.6 }}
         >
-          <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent mb-2'>
+          <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent-text mb-2'>
             Get in touch
           </h2>
           <h3 className='text-3xl sm:text-4xl font-display font-bold mb-4'>
@@ -45,7 +45,7 @@ const ContactSection = () => {
                 name='Name'
                 onChange={(e) => setName(e.target.value)}
                 maxLength={100}
-                className='rounded-xl border-border bg-background font-body'
+                className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               />
               <Input
                 type='email'
@@ -54,7 +54,7 @@ const ContactSection = () => {
                 name='Email'
                 onChange={(e) => setEmail(e.target.value)}
                 maxLength={255}
-                className='rounded-xl border-border bg-background font-body'
+                className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               />
             </div>
             <Textarea
@@ -64,12 +64,12 @@ const ContactSection = () => {
               onChange={(e) => setMessage(e.target.value)}
               maxLength={1000}
               rows={5}
-              className='rounded-xl border-border bg-background font-body resize-none'
+              className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background resize-none'
             />
             <div className='flex justify-end'>
               <Button
                 type='submit'
-                className='rounded-xl font-display gap-2 cursor-pointer'
+                className='rounded-xl font-display gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               >
                 Send Message
                 <Send className='w-4 h-4' />
@@ -83,7 +83,7 @@ const ContactSection = () => {
                 key={link.label}
                 href={link.href}
                 target='_blank'
-                className='inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-xl border border-border bg-background text-foreground font-display font-medium text-sm hover:border-accent hover:text-accent transition-colors duration-200'
+                className='inline-flex items-center justify-center gap-2 px-3 sm:px-5 py-3 rounded-xl border border-border bg-background text-foreground font-display font-medium text-sm hover:border-accent-text hover:text-accent-text transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               >
                 <link.icon className='w-4 h-4' />
                 {link.label}

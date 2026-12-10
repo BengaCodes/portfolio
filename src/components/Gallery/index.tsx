@@ -165,16 +165,16 @@ const GalleryContent = () => {
   }
 
   return (
-    <section id='beyond-the-screen' className='py-24 px-6'>
+    <section id='beyond-the-screen' className='py-12 lg:py-16 px-6'>
       <div className='max-w-5xl mx-auto'>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '0px 0px 15% 0px' }}
           transition={{ duration: 0.6 }}
           className='mb-10'
         >
-          <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent mb-2'>
+          <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent-text mb-2'>
             {gallerySection.eyebrow}
           </h2>
           <h3 className='text-3xl sm:text-4xl font-display font-bold'>{gallerySection.heading}</h3>
@@ -207,8 +207,8 @@ const GalleryContent = () => {
                 onKeyDown={(e) => onTabKeyDown(e, i)}
                 className={`shrink-0 whitespace-nowrap rounded-full border px-4 py-1.5 text-sm font-body tracking-wide transition-colors duration-200 ${focusRing} ${
                   selected
-                    ? 'border-accent bg-accent text-accent-foreground'
-                    : 'border-border bg-background text-muted-foreground hover:border-accent hover:text-accent'
+                    ? 'border-accent-text bg-accent-text text-accent-foreground'
+                    : 'border-border bg-background text-muted-foreground hover:border-accent-text hover:text-accent-text'
                 }`}
               >
                 {a.label}

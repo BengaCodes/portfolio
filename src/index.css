@@ -20,6 +20,7 @@
   --color-border: hsl(var(--border));
   --color-input: hsl(var(--input));
   --color-ring: hsl(var(--ring));
+  --color-accent-text: hsl(var(--accent-text));
 
   --font-body: 'DM Sans', sans-serif;
   --font-display: 'Space Grotesk', sans-serif;
@@ -43,17 +44,19 @@
     --secondary-foreground: 220 30% 12%;
 
     --muted: 40 15% 90%;
-    --muted-foreground: 220 15% 45%;
+    --muted-foreground: 220 15% 35%;
 
     --accent: 12 80% 60%;
     --accent-foreground: 0 0% 100%;
+    /* Darker coral for small text, chips and focus rings (>=4.5:1). The brand coral above stays for large display use. */
+    --accent-text: 12 80% 40%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 210 40% 98%;
 
     --border: 220 15% 85%;
-    --input: 220 15% 85%;
-    --ring: 12 80% 60%;
+    --input: 220 10% 55%;
+    --ring: 12 80% 40%;
 
     --radius: 0.75rem;
 
@@ -120,6 +123,12 @@
   #root {
     width: 100%;
     overflow-x: hidden;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
   }
 
   body {

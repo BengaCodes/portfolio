@@ -127,7 +127,7 @@ export const links = [
 
 export const originColors: Record<string, string> = {
   dev: 'bg-primary/10 text-primary',
-  pm: 'bg-accent/10 text-accent',
+  pm: 'bg-accent/10 text-accent-text',
   both: 'bg-muted text-muted-foreground'
 }
 

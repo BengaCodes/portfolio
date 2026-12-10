@@ -2,17 +2,17 @@ import { motion } from 'framer-motion'
 
 const AboutSection = () => {
   return (
-    <section id='about' className='py-24 px-6'>
+    <section id='about' className='py-12 lg:py-16 px-6'>
       <div className='max-w-5xl mx-auto'>
         <motion.div
           className='grid md:grid-cols-5 gap-12 items-start'
           initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '0px 0px 15% 0px' }}
           transition={{ duration: 0.7 }}
         >
           <div className='md:col-span-2'>
-            <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent mb-2'>
+            <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent-text mb-2'>
               About
             </h2>
             <h3 className='text-3xl sm:text-4xl font-display font-bold leading-tight'>

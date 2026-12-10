@@ -3,16 +3,16 @@ import { motion } from 'framer-motion'
 
 const SkillsSection = () => {
   return (
-    <section className='py-24 px-6 bg-card/50'>
+    <section className='py-12 lg:py-16 px-6 bg-card/50'>
       <div className='max-w-5xl mx-auto'>
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+          viewport={{ once: true, margin: '0px 0px 15% 0px' }}
           transition={{ duration: 0.6 }}
           className='mb-16'
         >
-          <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent mb-2'>
+          <h2 className='text-sm font-display font-semibold uppercase tracking-widest text-accent-text mb-2'>
             Skills
           </h2>
           <h3 className='text-3xl sm:text-4xl font-display font-bold'>
@@ -35,7 +35,7 @@ const SkillsSection = () => {
               }`}
               initial={{ opacity: 0, y: 25 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+              viewport={{ once: true, margin: '0px 0px 15% 0px' }}
               transition={{ duration: 0.5, delay: i * 0.08 }}
             >
               <div className='flex items-start justify-between mb-4'>

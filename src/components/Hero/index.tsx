@@ -43,7 +43,7 @@ const HeroSection = () => {
 
         <motion.a
           href='#about'
-          className='inline-flex items-center gap-2 text-sm font-medium text-accent hover:text-accent/80 transition-colors'
+          className='inline-flex items-center gap-2 text-sm font-medium text-accent-text hover:text-accent-text/80 transition-colors'
         >
           Scroll to explore
           <motion.span
