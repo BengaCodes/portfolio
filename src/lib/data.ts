@@ -5,8 +5,7 @@ import {
   Lightbulb,
   GitBranch,
   MessageSquare,
-  Landmark,
-  ListChecks
+  Landmark
 } from 'lucide-react'
 
 import { Mail } from 'lucide-react'
@@ -44,9 +43,9 @@ export const skills = [
   },
   {
     icon: GitBranch,
-    title: 'Agile Delivery',
+    title: 'Agile & Delivery',
     description:
-      'Sprint planning, backlog refinement, and shipping iteratively with cross‑functional teams.',
+      'Scrum, sprint planning, backlog prioritisation and refinement, discovery, requirements, and shipping iteratively with cross‑functional teams.',
     origin: 'both'
   },
   {
@@ -60,15 +59,8 @@ export const skills = [
     icon: Landmark,
     title: 'Financial Services',
     description:
-      'UK wealth management and investment remediation background, with regulatory grounding in UK financial services.',
+      'UK wealth management background, with regulatory grounding in UK financial services.',
     origin: 'both'
-  },
-  {
-    icon: ListChecks,
-    title: 'Agile & Delivery',
-    description:
-      'Scrum, backlog prioritisation, discovery, and requirements.',
-    origin: 'pm'
   }
 ]
 

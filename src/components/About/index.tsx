@@ -38,8 +38,8 @@ const AboutSection = () => {
               understood and supported — and that experience stayed with me.
             </p>
             <p>
-              My background spans UK wealth management and investment
-              remediation, with a regulatory grounding in UK financial services.
+              My background is in UK wealth management, with a regulatory
+              grounding in UK financial services.
             </p>
             <p>
               That’s what drives my transition into product management: the
