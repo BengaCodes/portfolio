@@ -4,7 +4,9 @@ import {
   BarChart3,
   Lightbulb,
   GitBranch,
-  MessageSquare
+  MessageSquare,
+  Landmark,
+  ListChecks
 } from 'lucide-react'
 
 import { Mail } from 'lucide-react'
@@ -53,6 +55,20 @@ export const skills = [
     description:
       'Translating between engineering, design, and business stakeholders to drive clarity and momentum.',
     origin: 'both'
+  },
+  {
+    icon: Landmark,
+    title: 'Financial Services',
+    description:
+      'UK wealth management and investment remediation background, with regulatory grounding in UK financial services.',
+    origin: 'both'
+  },
+  {
+    icon: ListChecks,
+    title: 'Agile & Delivery',
+    description:
+      'Scrum, backlog prioritisation, discovery, and requirements.',
+    origin: 'pm'
   }
 ]
 
