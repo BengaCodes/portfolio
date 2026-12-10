@@ -27,9 +27,10 @@ const ContactSection = () => {
             Let's build something great
           </h3>
           <p className='text-muted-foreground font-body text-lg mb-10 max-w-xl mx-auto leading-relaxed'>
-            I'm open to product management roles where technical depth is
-            valued. Let's chat about how I can help your team ship better
-            products.
+            I'm open to Technical Product Manager, Product Owner and Product
+            Engineer roles in fintech and financial services where technical
+            depth is valued. Let's chat about how I can help your team ship
+            better products.
           </p>
 
           <form
