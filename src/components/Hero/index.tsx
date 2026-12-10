@@ -19,14 +19,14 @@ const HeroSection = () => {
         </motion.div>
 
         <motion.h1
-          className='text-5xl sm:text-7xl lg:text-8xl font-display font-bold tracking-tight leading-[0.95] mb-6'
+          className='text-5xl sm:text-7xl lg:text-8xl font-display font-bold tracking-tight leading-[0.95] mb-6 text-balance'
           initial={{ y: 12 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          Building products
-          <br />
-          <span className='text-gradient'>with purpose</span>
+          I build it, and{' '}
+          <br className='hidden sm:block' />I{' '}
+          <span className='text-gradient'>ask why first.</span>
         </motion.h1>
 
         <motion.p
@@ -35,17 +35,10 @@ const HeroSection = () => {
           animate={{ y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          <span className='mb-2.5 block'>
-            I'm a people-first engineer who works across product and
-            technology, blending modern frontend expertise with user empathy,
-            clear communication and a drive to build things that genuinely
-            matter.
-          </span>
-          <span>
-            I like working where the build meets the why: understanding the
-            problem first, then shaping and shipping something people actually
-            use.
-          </span>
+          I'm a software engineer who cares as much about what we build as how
+          we build it. I work closely with the people who use the product, and
+          I'm happiest when a messy problem turns into something clear and
+          simple.
         </motion.p>
 
         <motion.a
