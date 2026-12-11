@@ -71,6 +71,7 @@ const ContactSection = () => {
                 name='Name'
                 onChange={(e) => setName(e.target.value)}
                 maxLength={100}
+                required
                 className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               />
               <Input
@@ -80,6 +81,7 @@ const ContactSection = () => {
                 name='Email'
                 onChange={(e) => setEmail(e.target.value)}
                 maxLength={255}
+                required
                 className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               />
             </div>
@@ -89,6 +91,7 @@ const ContactSection = () => {
               name='Message'
               onChange={(e) => setMessage(e.target.value)}
               maxLength={1000}
+                required
               rows={5}
               className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background resize-none'
             />
