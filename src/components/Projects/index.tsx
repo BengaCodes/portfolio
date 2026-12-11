@@ -69,7 +69,7 @@ const ProjectsSection = () => {
                     ))}
                   </div>
                 </div>
-                <div className='shrink-0 self-start opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity'>
+                <div className='shrink-0 self-start opacity-0 group-hover:opacity-100 focus-within:opacity-100 [@media(hover:none)]:opacity-100 transition-opacity'>
                   <a
                     href={project.link}
                     target='_blank'
