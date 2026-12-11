@@ -35,10 +35,9 @@ const HeroSection = () => {
           animate={{ y: 0 }}
           transition={{ duration: 0.4 }}
         >
-          I'm a software engineer who cares as much about what we build as how
-          we build it. I work closely with the people who use the product, and
-          I'm happiest when a messy problem turns into something clear and
-          simple.
+          I help teams build the right thing. I start with the people who use
+          the product, bring engineers, stakeholders and designers around a
+          shared goal, and keep us moving until it ships.
         </motion.p>
 
         <motion.a
