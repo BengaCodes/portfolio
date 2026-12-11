@@ -19,11 +19,21 @@ const ContactSection = () => {
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
+    const data = new FormData(form)
+    // `required` accepts spaces-only input, so reject that here and point at the field.
+    const blank = ['Name', 'Email', 'Message'].find((n) => !String(data.get(n) ?? '').trim())
+    if (blank) {
+      const field = form.elements.namedItem(blank) as HTMLInputElement | HTMLTextAreaElement
+      field.setCustomValidity('Please enter some text.')
+      field.reportValidity()
+      field.addEventListener('input', () => field.setCustomValidity(''), { once: true })
+      return
+    }
     setStatus('sending')
     try {
       const res = await fetch(form.action, {
         method: 'POST',
-        body: new FormData(form),
+        body: data,
         headers: { Accept: 'application/json' }
       })
       if (!res.ok) throw new Error(String(res.status))
