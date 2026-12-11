@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import type { FormEvent } from 'react'
 import { motion } from 'framer-motion'
 import { Send } from 'lucide-react'
 import { Input } from '@/components/ui/input'
@@ -10,6 +11,30 @@ const ContactSection = () => {
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
   const [message, setMessage] = useState('')
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle')
+  const emailHref = links.find((l) => l.label === 'Email')?.href
+
+  // Progressive enhancement: with JavaScript the form posts in the background and the
+  // visitor stays on the page. Without it, the form's action/method perform a normal submit.
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    const form = e.currentTarget
+    setStatus('sending')
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { Accept: 'application/json' }
+      })
+      if (!res.ok) throw new Error(String(res.status))
+      setName('')
+      setEmail('')
+      setMessage('')
+      setStatus('success')
+    } catch {
+      setStatus('error')
+    }
+  }
 
   return (
     <section id='contact' className='py-12 lg:py-16 px-6 bg-card/50'>
@@ -36,6 +61,7 @@ const ContactSection = () => {
           <form
             action='https://formspree.io/f/xvowdwov'
             method='POST'
+            onSubmit={onSubmit}
             className='text-left space-y-4 mb-10'
           >
             <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
@@ -66,13 +92,33 @@ const ContactSection = () => {
               rows={5}
               className='rounded-xl border-input bg-white font-body focus-visible:border-ring focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background resize-none'
             />
-            <div className='flex justify-end'>
+            <div className='flex items-start justify-between gap-4'>
+              <div
+                role='status'
+                aria-live='polite'
+                className='min-h-6 flex-1 text-sm font-body text-foreground'
+              >
+                {status === 'success' && <p>Thanks, I'll reply soon.</p>}
+                {status === 'error' && (
+                  <p>
+                    Sorry, that didn't send. Please{' '}
+                    <a
+                      href={emailHref}
+                      className='font-medium text-accent-text underline underline-offset-2'
+                    >
+                      email me directly
+                    </a>{' '}
+                    instead.
+                  </p>
+                )}
+              </div>
               <Button
                 type='submit'
+                disabled={status === 'sending'}
                 className='rounded-xl font-display gap-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
               >
-                Send Message
-                <Send className='w-4 h-4' />
+                {status === 'sending' ? 'Sending…' : 'Send Message'}
+                <Send className='w-4 h-4' aria-hidden='true' />
               </Button>
             </div>
           </form>

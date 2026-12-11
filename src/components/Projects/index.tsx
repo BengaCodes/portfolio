@@ -33,15 +33,31 @@ const ProjectsSection = () => {
             >
               <div className='flex flex-col md:flex-row md:items-start gap-6'>
                 <div className='flex-1'>
-                  <span className='inline-block text-xs font-semibold uppercase tracking-wider text-accent-text mb-3'>
-                    {project.tag}
-                  </span>
+                  <div className='mb-3 flex flex-wrap items-center gap-2'>
+                    <span className='inline-block text-xs font-semibold uppercase tracking-wider text-accent-text'>
+                      {project.tag}
+                    </span>
+                    {project.concept && (
+                      <span className='px-3 py-1 text-xs font-medium rounded-full bg-card border border-border text-foreground'>
+                        Concept
+                      </span>
+                    )}
+                  </div>
                   <h4 className='text-xl sm:text-2xl font-display font-bold mb-3 group-hover:text-accent-text transition-colors'>
                     {project.title}
                   </h4>
-                  <p className='text-muted-foreground font-body leading-relaxed mb-5'>
+                  <p
+                    className={`text-muted-foreground font-body leading-relaxed ${
+                      project.disclaimer ? 'mb-2' : 'mb-5'
+                    }`}
+                  >
                     {project.description}
                   </p>
+                  {project.disclaimer && (
+                    <p className='mb-5 text-sm font-body text-muted-foreground'>
+                      {project.disclaimer}
+                    </p>
+                  )}
                   <div className='flex flex-wrap gap-3'>
                     {project.metrics.map((metric) => (
                       <span
@@ -53,13 +69,15 @@ const ProjectsSection = () => {
                     ))}
                   </div>
                 </div>
-                <div className='shrink-0 self-start opacity-0 group-hover:opacity-100 transition-opacity'>
+                <div className='shrink-0 self-start opacity-0 group-hover:opacity-100 focus-within:opacity-100 transition-opacity'>
                   <a
                     href={project.link}
                     target='_blank'
                     rel='noopener noreferrer'
+                    aria-label={project.linkLabel}
+                    className='inline-flex rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background'
                   >
-                    <ExternalLink className='w-5 h-5 text-accent' />
+                    <ExternalLink className='w-5 h-5 text-accent' aria-hidden='true' />
                   </a>
                 </div>
               </div>

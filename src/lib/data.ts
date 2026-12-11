@@ -75,7 +75,10 @@ export const projects = [
       'Higher repeat rides',
       'Reduced payment friction'
     ],
-    link: 'https://docs.google.com/document/d/1zSNOFv9Uw2KAw1lqBeNXuDdzbvj7a55Z/edit'
+    link: 'https://docs.google.com/document/d/1zSNOFv9Uw2KAw1lqBeNXuDdzbvj7a55Z/edit',
+    linkLabel: 'Open the Uber Round-Up case study (opens in a new tab)',
+    concept: true,
+    disclaimer: 'Independent concept, not affiliated with Uber.'
   },
   {
     tag: 'COMMUNITY IMPACT',
@@ -87,7 +90,10 @@ export const projects = [
       ' Higher trust from parents/teachers',
       'Increased trust + credibility for the business'
     ],
-    link: 'https://www.sportingkids.co.uk'
+    link: 'https://www.sportingkids.co.uk',
+    linkLabel: 'Visit the Sporting Kids website (opens in a new tab)',
+    concept: false,
+    disclaimer: ''
   },
   {
     tag: 'CONSUMER PRODUCT STRATEGY',
@@ -99,7 +105,10 @@ export const projects = [
       'Better access to community info and updates',
       'Reduced doom‑scrolling'
     ],
-    link: 'https://docs.google.com/document/d/1cN_xdfk0AtfRxN5n8juCsFwiUItYKg2qhebPvatNqEU/edit?tab=t.0#heading=h.z6ne0og04bp5'
+    link: 'https://docs.google.com/document/d/1cN_xdfk0AtfRxN5n8juCsFwiUItYKg2qhebPvatNqEU/edit?tab=t.0#heading=h.z6ne0og04bp5',
+    linkLabel: 'Open the TikTok Study Mode case study (opens in a new tab)',
+    concept: true,
+    disclaimer: 'Independent concept, not affiliated with TikTok.'
   },
   {
     tag: '0 → 1 PRODUCT',
@@ -111,7 +120,10 @@ export const projects = [
       ' Behaviour‑driven design',
       'Built from real user pain points'
     ],
-    link: 'https://fintraxx.netlify.app/'
+    link: 'https://fintraxx.netlify.app/',
+    linkLabel: 'Visit the FinTraxx site (opens in a new tab)',
+    concept: false,
+    disclaimer: ''
   }
 ]
 
