@@ -1,11 +1,11 @@
 import {
   Code2,
-  Users,
-  BarChart3,
-  Lightbulb,
-  GitBranch,
-  MessageSquare,
-  Landmark
+  Landmark,
+  ListChecks,
+  MessagesSquare,
+  Repeat,
+  Search,
+  Sparkles
 } from 'lucide-react'
 
 import { Mail } from 'lucide-react'
@@ -14,52 +14,52 @@ import { FaLinkedin, FaGithub } from 'react-icons/fa'
 
 export const skills = [
   {
-    icon: Code2,
-    title: 'Frontend Architecture',
+    icon: ListChecks,
+    title: 'Product Ownership',
     description:
-      'Modern React/TypeScript architecture, design systems, micro-frontend, performance optimisation, and scalable frontend patterns.',
+      'Prioritising a backlog by client impact and delivery effort, balancing new features against modernisation, and turning business needs into clear requirements.',
+    origin: 'pm'
+  },
+  {
+    icon: Search,
+    title: 'Discovery',
+    description:
+      'Looking at how clients use the product, finding pain points and testing assumptions with stakeholders before work starts.',
+    origin: 'pm'
+  },
+  {
+    icon: Code2,
+    title: 'Technical Depth',
+    description:
+      'Hands-on with React, TypeScript and C#/.NET. I led the move of parts of a .NET MVC platform to React, so I can judge trade-offs and scope work realistically.',
     origin: 'dev'
   },
   {
-    icon: Users,
-    title: 'User Research',
+    icon: Repeat,
+    title: 'Delivery & Scrum',
     description:
-      'Customer interviews, journey mapping, and turning real user behaviour into actionable product requirements.',
-    origin: 'pm'
-  },
-  {
-    icon: BarChart3,
-    title: 'Data-Driven Decisions',
-    description:
-      'Analytics, experimentation frameworks, and defining the metrics that matter for product impact.',
+      'Scrum Master for the team: running ceremonies, removing blockers and keeping delivery on track.',
     origin: 'both'
   },
   {
-    icon: Lightbulb,
-    title: 'Product Strategy',
+    icon: MessagesSquare,
+    title: 'Stakeholder Communication',
     description:
-      'Roadmaps, prioritisation, OKRs, and aligning teams around clear, outcome‑driven goals.',
-    origin: 'pm'
-  },
-  {
-    icon: GitBranch,
-    title: 'Agile & Delivery',
-    description:
-      'Scrum, sprint planning, backlog prioritisation and refinement, discovery, requirements, and shipping iteratively with cross‑functional teams.',
-    origin: 'both'
-  },
-  {
-    icon: MessageSquare,
-    title: 'Cross-Functional Comms',
-    description:
-      'Translating between engineering, design, and business stakeholders to drive clarity and momentum.',
+      'Translating between engineers, designers and the business, so everyone works from the same goal.',
     origin: 'both'
   },
   {
     icon: Landmark,
-    title: 'Financial Services',
+    title: 'Market Surveillance & Financial Services',
     description:
-      'UK wealth management background, with regulatory grounding in UK financial services.',
+      'Product work on market surveillance in capital markets, grounded in UK wealth management and regulatory experience.',
+    origin: 'domain'
+  },
+  {
+    icon: Sparkles,
+    title: 'Working with AI',
+    description:
+      'Using AI day to day to break down requirements, draft tickets and write up notes, and AI coding assistants in development.',
     origin: 'both'
   }
 ]
@@ -140,13 +140,15 @@ export const links = [
 export const originColors: Record<string, string> = {
   dev: 'bg-primary/10 text-primary',
   pm: 'bg-accent/10 text-accent-text',
-  both: 'bg-muted text-muted-foreground'
+  both: 'bg-muted text-muted-foreground',
+  domain: 'bg-[hsl(185_30%_90%)] text-[hsl(190_65%_20%)]'
 }
 
 export const originLabels: Record<string, string> = {
   dev: 'Engineering',
   pm: 'Product',
-  both: 'Hybrid'
+  both: 'Hybrid',
+  domain: 'Domain'
 }
 
 // Gallery ("Beyond the screen"). Edit the text here; no component changes needed.

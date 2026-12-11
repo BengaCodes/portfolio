@@ -20,17 +20,13 @@ const SkillsSection = () => {
           </h3>
         </motion.div>
 
-        <div className='grid sm:grid-cols-2 lg:grid-cols-3 gap-6'>
+        <div className='grid sm:grid-cols-2 gap-6'>
           {skills.map((skill, i) => (
             <motion.div
               key={skill.title}
               className={`group p-6 rounded-2xl bg-background border border-border hover:border-accent/30 transition-colors duration-300 ${
                 i === skills.length - 1 && skills.length % 2 === 1
                   ? 'sm:col-span-2'
-                  : ''
-              } ${
-                i === skills.length - 1 && skills.length % 3 === 1
-                  ? 'lg:col-span-3'
                   : ''
               }`}
               initial={{ opacity: 0, y: 25 }}
@@ -40,7 +36,7 @@ const SkillsSection = () => {
             >
               <div className='flex items-start justify-between mb-4'>
                 <div className='p-2.5 rounded-xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-accent-foreground transition-colors duration-300'>
-                  <skill.icon className='w-5 h-5' />
+                  <skill.icon className='w-5 h-5' aria-hidden='true' />
                 </div>
                 <span
                   className={`text-xs font-medium px-2.5 py-1 rounded-full ${originColors[skill.origin]}`}
