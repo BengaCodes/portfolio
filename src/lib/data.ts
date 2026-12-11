@@ -31,7 +31,7 @@ export const skills = [
     icon: Code2,
     title: 'Technical Depth',
     description:
-      'Hands-on with React, TypeScript and C#/.NET. I led the move of parts of a .NET MVC platform to React, so I can judge trade-offs and scope work realistically.',
+      "Hands-on with React, TypeScript and C#/.NET. I led the migration of parts of a .NET MVC platform to React, including a micro-frontend setup with Module Federation, and I'm comfortable with system design. That lets me judge trade-offs and scope work realistically.",
     origin: 'dev'
   },
   {
@@ -161,7 +161,6 @@ export const gallerySection = {
 
 export const galleryAlbums = [
   { id: 'nairobi', label: 'Nairobi', country: 'Kenya', tagline: '' },
-  { id: 'etosha', label: 'Etosha', country: 'Namibia', tagline: '' },
-  // Placeholder label: to be confirmed.
-  { id: 'sun-city', label: 'Sun City', country: 'South Africa', tagline: '' }
+  { id: 'etosha', label: 'Namibia', country: 'Namibia', tagline: '' },
+  { id: 'sun-city', label: 'Pilanesberg', country: 'South Africa', tagline: '' }
 ]
